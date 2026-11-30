@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- DJANGO BLOCK: TITLE -->
+    <title>Self-guided triage — Mindwell</title>
+    <!-- DJANGO STATIC ASSETS -->
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html">Mind<span>well</span></a>
+        <nav class="primary-nav" aria-label="Primary">
+          <a href="triage.html" aria-current="page">Self-guided triage</a>
+          <a href="directory.html">Find a provider</a>
+          <a href="login.html">Sign in</a>
+        </nav>
+        <button type="button" class="btn-crisis" data-open-crisis>Immediate crisis help</button>
+      </div>
+    </header>
+
+    <div class="privacy-bar">
+      <p>Anonymous guest triage • Scores are calculated in your browser • No tracking cookies</p>
+    </div>
+
+    <!-- DJANGO BLOCK: CONTENT -->
+    <main id="main">
+      <h1>Clinical screening tool</h1>
+      <p class="lede">
+        This is a PHQ-9 and GAD-7 style questionnaire in plain language. It is a
+        screening aid, not a diagnosis. Answer based on the last two weeks.
+      </p>
+
+      <div id="triage-app">
+        <div class="gauge-block" style="margin-bottom: 1.25rem">
+          <div class="gauge-label">
+            <span id="triage-progress-text">Step 1</span>
+          </div>
+          <div
+            class="progress"
+            role="progressbar"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-labelledby="triage-progress-text"
+          >
+            <div id="triage-progress-fill" class="progress__fill"></div>
+          </div>
+        </div>
+
+        <!-- Django: POST answers JSON to a triage view if the user opts in -->
+        <form id="triage-form" method="post" action="/triage/submit/">
+          <!-- {% csrf_token %} -->
+          <input type="hidden" name="payload" id="triage-payload" value="" />
+          <div id="triage-stage"></div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" id="triage-back">Back</button>
+            <button type="submit" class="btn btn-primary" id="triage-next">Continue</button>
+          </div>
+        </form>
+
+        <section id="triage-results" class="card" hidden>
+          <h2>Your local summary</h2>
+          <p class="helper">This result is generated on your device. Print or save a PDF from your browser.</p>
+
+          <div class="card-grid">
+            <article class="card">
+              <h3>Mood (PHQ-9)</h3>
+              <p class="results-score" id="score-phq">—</p>
+              <p class="credentials" id="score-phq-band"></p>
+            </article>
+            <article class="card">
+              <h3>Anxiety (GAD-7)</h3>
+              <p class="results-score" id="score-gad">—</p>
+              <p class="credentials" id="score-gad-band"></p>
+            </article>
+          </div>
+
+          <p id="self-harm-flag" class="disclaimer" hidden>
+            You indicated thoughts of self-harm. Please use
+            <button type="button" class="btn-crisis" data-open-crisis>Immediate crisis help</button>
+            or contact local emergency services. You are not alone.
+          </p>
+
+          <h3>Recommended next step</h3>
+          <p id="score-next"></p>
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary" id="triage-print">Export summary (PDF/Print)</button>
+            <a class="btn btn-secondary" href="directory.html">Find a verified provider</a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>PHQ-9 and GAD-7 are public-domain screening instruments used here for education only.</p>
+      </div>
+    </footer>
+
+    <dialog class="modal" id="crisis-dialog" aria-labelledby="crisis-title">
+      <div class="modal-card">
+        <h2 id="crisis-title" tabindex="-1">Immediate crisis help</h2>
+        <p>If you are in danger right now, call your local emergency number first.</p>
+        <ul class="hotline-list">
+          <li><strong>US:</strong> Call or text <a href="tel:988">988</a></li>
+          <li><strong>US SMS:</strong> Text HOME to <a href="sms:741741">741741</a></li>
+          <li><strong>International:</strong> <a href="https://www.iasp.info/suicidalthoughts/" rel="noopener">IASP local resources</a></li>
+        </ul>
+        <div class="form-actions">
+          <button type="button" class="btn-crisis" data-quick-exit>Quick exit</button>
+          <button type="button" class="btn btn-secondary" data-close-crisis>Close</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>

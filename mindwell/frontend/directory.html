@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- DJANGO BLOCK: TITLE -->
+    <title>Find a verified provider — Mindwell</title>
+    <!-- DJANGO STATIC ASSETS -->
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html">Mind<span>well</span></a>
+        <nav class="primary-nav" aria-label="Primary">
+          <a href="triage.html">Self-guided triage</a>
+          <a href="directory.html" aria-current="page">Find a provider</a>
+          <a href="login.html">Sign in</a>
+        </nav>
+        <button type="button" class="btn-crisis" data-open-crisis>Immediate crisis help</button>
+      </div>
+    </header>
+
+    <div class="privacy-bar">
+      <p>No tracking cookies • Referral requests can stay local until Django email is connected</p>
+    </div>
+
+    <!-- DJANGO BLOCK: CONTENT -->
+    <main id="main">
+      <h1>Verified provider &amp; resource directory</h1>
+      <p class="lede">
+        Licensed psychiatrists and verified peer counselors. Filter by specialty,
+        language, and availability. Sliding-scale clinics are marked on the card.
+      </p>
+
+      <!-- Django: method="get" action="{% url 'directory' %}" -->
+      <form id="directory-filters" class="card" method="get" action="/directory/">
+        <div class="filters">
+          <div class="field">
+            <label for="filter-q">Search</label>
+            <input id="filter-q" name="q" type="search" placeholder="Name or specialty" />
+          </div>
+          <div class="field">
+            <label for="filter-specialty">Specialty</label>
+            <select id="filter-specialty" name="specialty">
+              <option value="">Any</option>
+              <option value="depression">Depression</option>
+              <option value="anxiety">Anxiety</option>
+              <option value="trauma">Trauma</option>
+              <option value="youth">Youth &amp; family</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-language">Language</label>
+            <select id="filter-language" name="language">
+              <option value="">Any</option>
+              <option value="en">English</option>
+              <option value="es">Spanish</option>
+              <option value="ar">Arabic</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-availability">Availability</label>
+            <select id="filter-availability" name="availability">
+              <option value="">Any</option>
+              <option value="open">Open this week</option>
+              <option value="waitlist">Waitlist</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-kind">Type</label>
+            <select id="filter-kind" name="kind">
+              <option value="">Any</option>
+              <option value="psychiatrist">Licensed psychiatrist</option>
+              <option value="peer">Verified peer counselor</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-secondary" type="submit">Apply filters</button>
+      </form>
+
+      <div id="provider-list" class="provider-list" style="margin-top: 1.25rem">
+        <!-- DJANGO: {% for provider in providers %} -->
+        <article
+          class="card provider-card"
+          data-provider-id="p1"
+          data-name="Dr. Amira Hassan"
+          data-specialty="depression"
+          data-language="en,ar"
+          data-availability="open"
+          data-kind="psychiatrist"
+          data-credentials="MD, FAPA"
+        >
+          <div
+            class="avatar"
+            data-avatar
+            data-name="Dr. Amira Hassan"
+            data-avatar-url="https://i.pravatar.cc/128?img=47"
+          ></div>
+          <div class="body">
+            <h2>Dr. Amira Hassan</h2>
+            <p class="credentials">MD, FAPA · Depression &amp; mood</p>
+            <p>
+              <span class="badge">Licensed psychiatrist</span>
+              <span class="badge badge--open">Open this week</span>
+              <span class="badge">Sliding scale</span>
+            </p>
+            <p class="meta">Languages: English, Arabic · Telehealth</p>
+            <button type="button" class="btn btn-primary" data-book-provider>Request referral</button>
+          </div>
+        </article>
+
+        <article
+          class="card provider-card"
+          data-provider-id="p2"
+          data-name="Jordan Cole"
+          data-specialty="anxiety"
+          data-language="en"
+          data-availability="open"
+          data-kind="peer"
+          data-credentials="CPS"
+        >
+          <div class="avatar" data-avatar data-name="Jordan Cole" data-avatar-url=""></div>
+          <div class="body">
+            <h2>Jordan Cole</h2>
+            <p class="credentials">CPS · Anxiety &amp; peer support</p>
+            <p>
+              <span class="badge badge--peer">Verified peer counselor</span>
+              <span class="badge badge--open">Open this week</span>
+            </p>
+            <p class="meta">Languages: English · In person &amp; phone</p>
+            <button type="button" class="btn btn-primary" data-book-provider>Request referral</button>
+          </div>
+        </article>
+
+        <article
+          class="card provider-card"
+          data-provider-id="p3"
+          data-name="Dr. Luis Navarro"
+          data-specialty="trauma"
+          data-language="en,es"
+          data-availability="waitlist"
+          data-kind="psychiatrist"
+          data-credentials="MD"
+        >
+          <div
+            class="avatar"
+            data-avatar
+            data-name="Dr. Luis Navarro"
+            data-avatar-url="https://i.pravatar.cc/128?img=12"
+          ></div>
+          <div class="body">
+            <h2>Dr. Luis Navarro</h2>
+            <p class="credentials">MD · Trauma-informed psychiatry</p>
+            <p>
+              <span class="badge">Licensed psychiatrist</span>
+              <span class="badge">Waitlist</span>
+              <span class="badge">Sliding scale</span>
+            </p>
+            <p class="meta">Languages: English, Spanish · Telehealth</p>
+            <button type="button" class="btn btn-primary" data-book-provider>Request referral</button>
+          </div>
+        </article>
+
+        <article
+          class="card provider-card"
+          data-provider-id="p4"
+          data-name="Priya Menon"
+          data-specialty="youth"
+          data-language="en"
+          data-availability="open"
+          data-kind="peer"
+          data-credentials="CPS"
+        >
+          <div class="avatar" data-avatar data-name="Priya Menon" data-avatar-url=""></div>
+          <div class="body">
+            <h2>Priya Menon</h2>
+            <p class="credentials">CPS · Youth &amp; family</p>
+            <p>
+              <span class="badge badge--peer">Verified peer counselor</span>
+              <span class="badge badge--open">Open this week</span>
+            </p>
+            <p class="meta">Languages: English · Clinic sliding scale</p>
+            <button type="button" class="btn btn-primary" data-book-provider>Request referral</button>
+          </div>
+        </article>
+        <!-- DJANGO: {% endfor %} -->
+      </div>
+
+      <p id="directory-empty" class="empty-state" hidden>No providers match those filters. Clear a filter and try again.</p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>Always verify license numbers with your regional board.</p>
+      </div>
+    </footer>
+
+    <dialog class="modal" id="booking-dialog" aria-labelledby="booking-title">
+      <div class="modal-card">
+        <h2 id="booking-title">Referral request</h2>
+        <p class="helper">Requesting: <strong id="booking-provider-name"></strong></p>
+        <form id="booking-form" method="post" action="/referrals/">
+          <!-- {% csrf_token %} -->
+          <input type="hidden" name="provider_id" value="" />
+          <div class="field">
+            <label for="booking-contact">Email or phone</label>
+            <input id="booking-contact" name="contact" type="text" required autocomplete="email" />
+          </div>
+          <div class="field">
+            <label for="booking-note">What would help? (optional)</label>
+            <textarea id="booking-note" name="note" rows="3"></textarea>
+          </div>
+          <p id="booking-status" class="helper" hidden></p>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Send request</button>
+            <button class="btn btn-secondary" type="button" data-close-booking>Cancel</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog class="modal" id="crisis-dialog" aria-labelledby="crisis-title">
+      <div class="modal-card">
+        <h2 id="crisis-title" tabindex="-1">Immediate crisis help</h2>
+        <p>If you are in danger right now, call your local emergency number first.</p>
+        <ul class="hotline-list">
+          <li><strong>US:</strong> Call or text <a href="tel:988">988</a></li>
+          <li><strong>US SMS:</strong> Text HOME to <a href="sms:741741">741741</a></li>
+          <li><strong>International:</strong> <a href="https://www.iasp.info/suicidalthoughts/" rel="noopener">IASP local resources</a></li>
+        </ul>
+        <div class="form-actions">
+          <button type="button" class="btn-crisis" data-quick-exit>Quick exit</button>
+          <button type="button" class="btn btn-secondary" data-close-crisis>Close</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>

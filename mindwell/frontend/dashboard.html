@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Client dashboard — Mindwell</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body data-root="." data-requires-role="patient guest">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="index.html">Mind<span>well</span></a>
+        <nav class="side-nav" aria-label="Client">
+          <a href="dashboard.html" aria-current="page">Dashboard</a>
+          <a href="triage.html">Self-guided triage</a>
+          <a href="directory.html">Find a provider</a>
+          <a href="crisis.html">Crisis help</a>
+          <a href="login.html" data-logout>Sign out</a>
+        </nav>
+      </aside>
+      <div class="app-main" id="main">
+        <div class="topbar">
+          <h1>Your space</h1>
+          <button type="button" class="btn-crisis" data-open-crisis>Immediate crisis help</button>
+        </div>
+        <div class="dash-grid">
+          <section class="card">
+            <h2>Quick mood check-in</h2>
+            <p class="helper">How are you feeling right now? This stays on your device.</p>
+            <div class="mood-row" role="group" aria-label="Mood rating">
+              <button type="button" class="mood-btn" aria-pressed="false"><span class="emoji" aria-hidden="true">😞</span> Low</button>
+              <button type="button" class="mood-btn" aria-pressed="false"><span class="emoji" aria-hidden="true">😐</span> Okay</button>
+              <button type="button" class="mood-btn" aria-pressed="false"><span class="emoji" aria-hidden="true">🙂</span> Steady</button>
+              <button type="button" class="mood-btn" aria-pressed="false"><span class="emoji" aria-hidden="true">😄</span> Good</button>
+            </div>
+          </section>
+          <section class="card">
+            <h2>Stress index</h2>
+            <div class="gauge-block gauge--moderate">
+              <div class="gauge-label">
+                <span>49/100</span>
+                <span class="credentials">Moderate</span>
+              </div>
+              <div class="gauge" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="49" aria-label="Stress index 49 of 100, moderate">
+                <div class="gauge__fill" style="width: 49%"></div>
+              </div>
+            </div>
+            <p class="helper">A visual score next to the number so the level is clear at a glance.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <dialog class="modal" id="crisis-dialog" aria-labelledby="crisis-title">
+      <div class="modal-card">
+        <h2 id="crisis-title" tabindex="-1">Immediate crisis help</h2>
+        <ul class="hotline-list">
+          <li><strong>US:</strong> Call or text <a href="tel:988">988</a></li>
+          <li><strong>US SMS:</strong> Text HOME to <a href="sms:741741">741741</a></li>
+        </ul>
+        <div class="form-actions">
+          <button type="button" class="btn-crisis" data-quick-exit>Quick exit</button>
+          <button type="button" class="btn btn-secondary" data-close-crisis>Close</button>
+        </div>
+      </div>
+    </dialog>
+    <script src="js/app.js"></script>
+    <script>
+      document.querySelectorAll(".mood-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".mood-btn").forEach((other) => other.setAttribute("aria-pressed", "false"));
+          btn.setAttribute("aria-pressed", "true");
+        });
+      });
+    </script>
+  </body>
+</html>

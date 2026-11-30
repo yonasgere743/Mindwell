@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- DJANGO BLOCK: TITLE -->
+    <title>Clinician dashboard — Mindwell</title>
+    <!-- DJANGO: path('provider/dashboard/', ...) -->
+    <link rel="stylesheet" href="../../css/styles.css" />
+  </head>
+  <body data-root="../.." data-requires-role="provider">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="../../index.html">Mind<span>well</span></a>
+        <nav class="side-nav" aria-label="Clinician">
+          <a href="./" aria-current="page">Dashboard</a>
+          <a href="../../directory.html">Directory listing</a>
+          <a href="../../login.html" data-logout>Sign out</a>
+        </nav>
+      </aside>
+      <div class="app-main" id="main">
+        <div class="topbar">
+          <div>
+            <h1>Clinician dashboard</h1>
+            <p class="helper">Psychiatrist portal — clients cannot access this route.</p>
+          </div>
+          <button type="button" class="btn-crisis" data-open-crisis>Immediate crisis help</button>
+        </div>
+        <div class="dash-grid">
+          <section class="card">
+            <h2>Incoming referrals</h2>
+            <p class="meta">Today · 2 new requests</p>
+            <ul class="hotline-list">
+              <li>
+                <strong>Jordan P.</strong>
+                <span class="credentials"> · Anxiety screening · requested telehealth</span>
+              </li>
+              <li>
+                <strong>Sam R.</strong>
+                <span class="credentials"> · Sliding-scale slot · waitlist preferred</span>
+              </li>
+            </ul>
+            <!-- DJANGO: {% for referral in referrals %} ... {% endfor %} -->
+            <p class="helper">Live referrals will load from the Django view for this clinician.</p>
+          </section>
+          <section class="card">
+            <h2>Verification</h2>
+            <p>
+              <span class="badge">Licensed psychiatrist</span>
+            </p>
+            <p class="credentials" id="provider-license-meta">License on file</p>
+            <p class="helper">Keep credentials current so clients see accurate badges in the directory.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <dialog class="modal" id="crisis-dialog" aria-labelledby="crisis-title">
+      <div class="modal-card">
+        <h2 id="crisis-title" tabindex="-1">Immediate crisis help</h2>
+        <ul class="hotline-list">
+          <li><strong>US:</strong> Call or text <a href="tel:988">988</a></li>
+          <li><strong>US SMS:</strong> Text HOME to <a href="sms:741741">741741</a></li>
+        </ul>
+        <div class="form-actions">
+          <button type="button" class="btn-crisis" data-quick-exit>Quick exit</button>
+          <button type="button" class="btn btn-secondary" data-close-crisis>Close</button>
+        </div>
+      </div>
+    </dialog>
+    <script src="../../js/app.js"></script>
+    <script>
+      const auth = window.Mindwell && window.Mindwell.Auth.get();
+      if (auth && auth.license) {
+        const meta = document.getElementById("provider-license-meta");
+        if (meta) meta.textContent = "License / NPI on file: " + auth.license;
+      }
+    </script>
+  </body>
+</html>

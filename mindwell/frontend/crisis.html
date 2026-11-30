@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- DJANGO BLOCK: TITLE -->
+    <title>Crisis help — Mindwell</title>
+    <!-- DJANGO STATIC ASSETS -->
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html">Mind<span>well</span></a>
+        <nav class="primary-nav" aria-label="Primary">
+          <a href="triage.html">Self-guided triage</a>
+          <a href="directory.html">Find a provider</a>
+          <a href="login.html">Sign in</a>
+        </nav>
+        <button type="button" class="btn-crisis" data-open-crisis>Immediate crisis help</button>
+      </div>
+    </header>
+
+    <div class="privacy-bar">
+      <p>Quick exit leaves this site and opens a neutral page · No tracking cookies</p>
+    </div>
+
+    <!-- DJANGO BLOCK: CONTENT -->
+    <main id="main">
+      <article class="card">
+        <h1>Immediate crisis help</h1>
+        <p class="lede">
+          If you are in danger right now, call your local emergency number first.
+          Mindwell is not an emergency service.
+        </p>
+        <ul class="hotline-list">
+          <li><strong>US:</strong> Call or text <a href="tel:988">988</a> (Suicide &amp; Crisis Lifeline)</li>
+          <li><strong>US SMS:</strong> Text HOME to <a href="sms:741741">741741</a> (Crisis Text Line)</li>
+          <li><strong>International:</strong> <a href="https://www.iasp.info/suicidalthoughts/" rel="noopener">Find a local IASP resource</a></li>
+        </ul>
+        <div class="form-actions">
+          <button type="button" class="btn-crisis" data-quick-exit>Quick exit</button>
+          <a class="btn btn-secondary" href="index.html">Return home</a>
+        </div>
+      </article>
+    </main>
+
+    <dialog class="modal" id="crisis-dialog" aria-labelledby="crisis-title">
+      <div class="modal-card">
+        <h2 id="crisis-title" tabindex="-1">Immediate crisis help</h2>
+        <p>If you are in danger right now, call your local emergency number first.</p>
+        <ul class="hotline-list">
+          <li><strong>US:</strong> Call or text <a href="tel:988">988</a></li>
+          <li><strong>US SMS:</strong> Text HOME to <a href="sms:741741">741741</a></li>
+          <li><strong>International:</strong> <a href="https://www.iasp.info/suicidalthoughts/" rel="noopener">IASP local resources</a></li>
+        </ul>
+        <div class="form-actions">
+          <button type="button" class="btn-crisis" data-quick-exit>Quick exit</button>
+          <button type="button" class="btn btn-secondary" data-close-crisis>Close</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>

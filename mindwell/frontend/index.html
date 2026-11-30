@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mindwell — Free mental health triage</title>
+    <meta
+      name="description"
+      content="Mindwell is a free, private triage and psychiatric support platform. Not an emergency service."
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html">Mind<span>well</span></a>
+        <nav class="primary-nav" aria-label="Primary">
+          <a href="triage.html">Self-guided triage</a>
+          <a href="directory.html">Find a provider</a>
+          <a href="login.html">Sign in</a>
+        </nav>
+        <button type="button" class="btn-crisis" data-open-crisis>
+          Immediate crisis help
+        </button>
+      </div>
+    </header>
+
+    <div class="privacy-bar">
+      <p>No tracking cookies • Anonymous guest triage • Data stays on this device until you create an account</p>
+    </div>
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-panel">
+          <h1 id="hero-title">Calm, clear support when you need a next step</h1>
+          <p class="lede">
+            Mindwell is a free, accessible platform for mental health triage and
+            connection to verified psychiatric care. Start a screening, find a
+            licensed clinician, or get crisis numbers — without creating an account.
+          </p>
+          <p class="disclaimer">
+            <strong>Disclaimer:</strong> Mindwell provides triage, education, and
+            peer-support routing. It is <strong>not</strong> emergency medical
+            care, a diagnosis, or a replacement for a licensed clinician. If you
+            are in immediate danger, use Immediate Crisis Help or call your local
+            emergency number.
+          </p>
+        </div>
+      </section>
+
+      <h2>Choose a path</h2>
+      <p class="helper">Three primary needs. No registration required to begin.</p>
+
+      <div class="card-grid">
+        <article class="card path-card">
+          <div class="icon-block" aria-hidden="true">1</div>
+          <h3>Immediate crisis help</h3>
+          <p class="meta">Hotlines, text lines, and a one-click quick exit.</p>
+          <button type="button" class="btn btn-primary" data-open-crisis>Open crisis resources</button>
+        </article>
+        <article class="card path-card">
+          <div class="icon-block" aria-hidden="true">2</div>
+          <h3>Self-guided triage</h3>
+          <p class="meta">PHQ-9 and GAD-7 style questions scored on your device.</p>
+          <a class="btn btn-primary" href="triage.html">Start screening</a>
+        </article>
+        <article class="card path-card">
+          <div class="icon-block" aria-hidden="true">3</div>
+          <h3>Find a verified provider</h3>
+          <p class="meta">Licensed psychiatrists, peer counselors, sliding-scale clinics.</p>
+          <a class="btn btn-primary" href="directory.html">Browse directory</a>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>Mindwell — triage and connection, not a clinic.</p>
+        <p><a href="login.html">Create a private account</a> · <a href="crisis.html">Crisis page</a></p>
+      </div>
+    </footer>
+    <dialog class="modal" id="crisis-dialog" aria-labelledby="crisis-title">
+      <div class="modal-card">
+        <h2 id="crisis-title" tabindex="-1">Immediate crisis help</h2>
+        <p>If you are in danger right now, call your local emergency number first.</p>
+        <ul class="hotline-list">
+          <li><strong>US:</strong> Call or text <a href="tel:988">988</a> (Suicide &amp; Crisis Lifeline)</li>
+          <li><strong>US SMS:</strong> Text HOME to <a href="sms:741741">741741</a></li>
+          <li><strong>International:</strong> <a href="https://www.iasp.info/suicidalthoughts/" rel="noopener">IASP local resources</a></li>
+        </ul>
+        <div class="form-actions">
+          <button type="button" class="btn-crisis" data-quick-exit>Quick exit</button>
+          <button type="button" class="btn btn-secondary" data-close-crisis>Close</button>
+        </div>
+      </div>
+    </dialog>
+    <script src="js/app.js"></script>
+  </body>
+</html>

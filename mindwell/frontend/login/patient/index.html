@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- DJANGO BLOCK: TITLE -->
+    <title>Client sign in — Mindwell</title>
+    <!-- DJANGO: path('login/patient/', ...) -->
+    <link rel="stylesheet" href="../../css/styles.css" />
+  </head>
+  <body data-root="../..">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="../../index.html">Mind<span>well</span></a>
+        <nav class="primary-nav" aria-label="Primary">
+          <a href="../../triage.html">Self-guided triage</a>
+          <a href="../../directory.html">Find a provider</a>
+          <a href="../" aria-current="page">Sign in</a>
+        </nav>
+        <button type="button" class="btn-crisis" data-open-crisis>Immediate crisis help</button>
+      </div>
+    </header>
+
+    <div class="privacy-bar">
+      <p>No tracking cookies • Guest mode stores nothing on a server • Client portal</p>
+    </div>
+
+    <main id="main">
+      <p class="helper"><a href="../">← All sign-in options</a></p>
+      <div class="auth-layout">
+        <aside class="auth-aside">
+          <h2>Client portal</h2>
+          <p>
+            Save screening summaries and referral requests. You can also continue as a
+            guest without creating an account.
+          </p>
+        </aside>
+
+        <div class="auth-wrap">
+          <h1>Client sign in</h1>
+          <p class="helper">Sign in, create an account, or continue as a guest.</p>
+
+          <div class="auth-tabs" data-auth-tabs role="tablist" aria-label="Client authentication">
+            <button type="button" role="tab" aria-selected="true" aria-controls="panel-signin" id="tab-signin">Sign in</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="panel-signup" id="tab-signup">Create account</button>
+          </div>
+
+          <p id="auth-error" class="login-error" role="alert"></p>
+
+          <form
+            id="form-signin"
+            method="post"
+            action="/login/patient/"
+            data-role="patient"
+            data-redirect="../../dashboard.html"
+            novalidate
+          >
+            <!-- {% csrf_token %} -->
+            <input type="hidden" name="role" value="patient" />
+            <div id="panel-signin" role="tabpanel" aria-labelledby="tab-signin">
+              <div class="field">
+                <label for="signin-email">Email</label>
+                <input id="signin-email" name="email" type="email" autocomplete="username" required />
+              </div>
+              <div class="field">
+                <label for="signin-password">Password</label>
+                <input id="signin-password" name="password" type="password" autocomplete="current-password" required />
+              </div>
+              <button class="btn btn-primary" type="submit">Sign in</button>
+            </div>
+          </form>
+
+          <form
+            id="form-signup"
+            method="post"
+            action="/accounts/signup/"
+            data-role="patient"
+            data-redirect="../../dashboard.html"
+            hidden
+            novalidate
+          >
+            <!-- {% csrf_token %} -->
+            <input type="hidden" name="role" value="patient" />
+            <div id="panel-signup" role="tabpanel" aria-labelledby="tab-signup">
+              <div class="field">
+                <label for="signup-name">Full name</label>
+                <input id="signup-name" name="full_name" type="text" autocomplete="name" required />
+              </div>
+              <div class="field">
+                <label for="signup-email">Email</label>
+                <input id="signup-email" name="email" type="email" autocomplete="email" required />
+              </div>
+              <div class="field">
+                <label for="signup-password">Password</label>
+                <input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="8" required />
+              </div>
+              <button class="btn btn-primary" type="submit">Create account</button>
+            </div>
+          </form>
+
+          <form id="form-guest" method="post" action="/accounts/guest/" data-redirect="../../triage.html">
+            <!-- {% csrf_token %} -->
+            <input type="hidden" name="mode" value="guest" />
+            <input type="hidden" name="role" value="guest" />
+            <button class="btn btn-secondary guest-btn" type="submit">Continue as anonymous guest</button>
+          </form>
+          <p class="helper">Are you a clinician? <a href="../provider/">Psychiatrist sign in</a></p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>Mindwell does not sell personal data.</p>
+      </div>
+    </footer>
+
+    <dialog class="modal" id="crisis-dialog" aria-labelledby="crisis-title">
+      <div class="modal-card">
+        <h2 id="crisis-title" tabindex="-1">Immediate crisis help</h2>
+        <p>If you are in danger right now, call your local emergency number first.</p>
+        <ul class="hotline-list">
+          <li><strong>US:</strong> Call or text <a href="tel:988">988</a></li>
+          <li><strong>US SMS:</strong> Text HOME to <a href="sms:741741">741741</a></li>
+          <li><strong>International:</strong> <a href="https://www.iasp.info/suicidalthoughts/" rel="noopener">IASP local resources</a></li>
+        </ul>
+        <div class="form-actions">
+          <button type="button" class="btn-crisis" data-quick-exit>Quick exit</button>
+          <button type="button" class="btn btn-secondary" data-close-crisis>Close</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="../../js/app.js"></script>
+  </body>
+</html>
