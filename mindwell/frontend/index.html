@@ -3,10 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mindwell — Free mental health triage</title>
+    <title>MindWell — Calm, reliable mental wellness support</title>
     <meta
       name="description"
-      content="Mindwell is a free, private triage and psychiatric support platform. Not an emergency service."
+      content="MindWell is a private mental wellness platform for guidance, resources, and connection to professional care. Not an emergency service."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
     />
     <link rel="stylesheet" href="css/styles.css" />
   </head>
@@ -14,60 +20,115 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="header-inner">
-        <a class="brand" href="index.html">Mind<span>well</span></a>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <span class="icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 21s-7-4.4-7-10.2C5 7.5 7.2 5.5 9.6 5.5c1.4 0 2.4.6 2.4 1.6 0-1 1-1.6 2.4-1.6 2.4 0 4.6 2 4.6 5.3C19 16.6 12 21 12 21z" />
+              </svg>
+            </span>
+          </span>
+          MindWell
+        </a>
         <nav class="primary-nav" aria-label="Primary">
-          <a href="triage.html">Self-guided triage</a>
-          <a href="directory.html">Find a provider</a>
+          <a href="dashboard.html">Home</a>
+          <a href="assistant.html">AI Assistant</a>
+          <a href="wellness.html">Mental Wellness</a>
+          <a href="resources.html">Resources</a>
+          <a href="about.html">About</a>
           <a href="login.html">Sign in</a>
         </nav>
-        <button type="button" class="btn-crisis" data-open-crisis>
-          Immediate crisis help
-        </button>
+        <a class="btn-crisis" href="crisis.html">Crisis help</a>
       </div>
     </header>
 
     <div class="privacy-bar">
-      <p>No tracking cookies • Anonymous guest triage • Data stays on this device until you create an account</p>
+      <p>Private by design · Guidance and education · Not a substitute for licensed care</p>
     </div>
-    <main id="main">
+
+    <main id="main" class="page-main">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-panel">
-          <h1 id="hero-title">Calm, clear support when you need a next step</h1>
+          <p class="kicker">Mental wellness platform</p>
+          <h1 id="hero-title">Support that feels calm, clear, and human</h1>
           <p class="lede">
-            Mindwell is a free, accessible platform for mental health triage and
-            connection to verified psychiatric care. Start a screening, find a
-            licensed clinician, or get crisis numbers — without creating an account.
+            MindWell helps you understand your emotions, build healthier routines, and
+            find a thoughtful next step — including connection to licensed clinicians
+            when you need it.
           </p>
-          <p class="disclaimer">
-            <strong>Disclaimer:</strong> Mindwell provides triage, education, and
-            peer-support routing. It is <strong>not</strong> emergency medical
-            care, a diagnosis, or a replacement for a licensed clinician. If you
-            are in immediate danger, use Immediate Crisis Help or call your local
-            emergency number.
+          <div class="form-actions">
+            <a class="btn btn-primary" href="dashboard.html">Enter your space</a>
+            <a class="btn btn-secondary" href="assistant.html">Meet the assistant</a>
+          </div>
+          <p class="disclaimer disclaimer-space">
+            <strong>Important:</strong> MindWell offers education, reflection, and
+            triage. It is not emergency care, a diagnosis, or a replacement for a
+            qualified professional. If you are in immediate danger, use Crisis help or
+            call your local emergency number.
           </p>
         </div>
+        <aside class="hero-aside">
+          <div>
+            <span class="icon-wrap">
+              <span class="icon icon--lg" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 3v3M12 18v3M4.9 4.9l2.1 2.1M16.9 16.9l2.2 2.2M3 12h3M18 12h3M4.9 19.1l2.1-2.1M16.9 7.1l2.2-2.2" />
+                  <circle cx="12" cy="12" r="4" />
+                </svg>
+              </span>
+            </span>
+            <h2>A quieter way to begin</h2>
+            <p>
+              Start with a check-in, explore wellness guidance, or speak with the AI
+              assistant. You can also complete a screening and browse verified providers.
+            </p>
+          </div>
+          <a class="btn btn-primary" href="triage.html">Start a screening</a>
+        </aside>
       </section>
 
       <h2>Choose a path</h2>
-      <p class="helper">Three primary needs. No registration required to begin.</p>
+      <p class="helper">Begin without creating an account. Your pace, your privacy.</p>
 
       <div class="card-grid">
         <article class="card path-card">
-          <div class="icon-block" aria-hidden="true">1</div>
+          <div class="icon-block" aria-hidden="true">
+            <span class="icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 8v4l2.5 1.5" />
+                <circle cx="12" cy="12" r="9" />
+              </svg>
+            </span>
+          </div>
           <h3>Immediate crisis help</h3>
-          <p class="meta">Hotlines, text lines, and a one-click quick exit.</p>
-          <button type="button" class="btn btn-primary" data-open-crisis>Open crisis resources</button>
+          <p class="meta">Hotlines, text lines, and a calm place to find urgent support.</p>
+          <a class="btn btn-primary" href="crisis.html">Open crisis resources</a>
         </article>
         <article class="card path-card">
-          <div class="icon-block" aria-hidden="true">2</div>
+          <div class="icon-block" aria-hidden="true">
+            <span class="icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M9 11l2 2 4-4" />
+                <rect x="4" y="3" width="16" height="18" rx="2" />
+              </svg>
+            </span>
+          </div>
           <h3>Self-guided triage</h3>
           <p class="meta">PHQ-9 and GAD-7 style questions scored on your device.</p>
           <a class="btn btn-primary" href="triage.html">Start screening</a>
         </article>
         <article class="card path-card">
-          <div class="icon-block" aria-hidden="true">3</div>
+          <div class="icon-block" aria-hidden="true">
+            <span class="icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </span>
+          </div>
           <h3>Find a verified provider</h3>
-          <p class="meta">Licensed psychiatrists, peer counselors, sliding-scale clinics.</p>
+          <p class="meta">Licensed psychiatrists, peer counselors, and sliding-scale clinics.</p>
           <a class="btn btn-primary" href="directory.html">Browse directory</a>
         </article>
       </div>
@@ -75,25 +136,15 @@
 
     <footer class="site-footer">
       <div class="footer-inner">
-        <p>Mindwell — triage and connection, not a clinic.</p>
-        <p><a href="login.html">Create a private account</a> · <a href="crisis.html">Crisis page</a></p>
+        <p>MindWell — guidance and connection, not a clinic.</p>
+        <p>
+          <a href="login.html">Create a private account</a>
+          ·
+          <a href="about.html">About</a>
+          ·
+          <a href="crisis.html">Crisis page</a>
+        </p>
       </div>
     </footer>
-    <dialog class="modal" id="crisis-dialog" aria-labelledby="crisis-title">
-      <div class="modal-card">
-        <h2 id="crisis-title" tabindex="-1">Immediate crisis help</h2>
-        <p>If you are in danger right now, call your local emergency number first.</p>
-        <ul class="hotline-list">
-          <li><strong>US:</strong> Call or text <a href="tel:988">988</a> (Suicide &amp; Crisis Lifeline)</li>
-          <li><strong>US SMS:</strong> Text HOME to <a href="sms:741741">741741</a></li>
-          <li><strong>International:</strong> <a href="https://www.iasp.info/suicidalthoughts/" rel="noopener">IASP local resources</a></li>
-        </ul>
-        <div class="form-actions">
-          <button type="button" class="btn-crisis" data-quick-exit>Quick exit</button>
-          <button type="button" class="btn btn-secondary" data-close-crisis>Close</button>
-        </div>
-      </div>
-    </dialog>
-    <script src="js/app.js"></script>
   </body>
 </html>
